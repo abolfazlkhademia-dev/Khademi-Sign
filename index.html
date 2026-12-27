@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دفتر کارگاه تابلو</title>
+<title>Khademi Sign</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 /* layout: iOS grouped list on true black, large titles, bottom tab bar */
@@ -112,7 +112,7 @@ window.appLogout=()=>{store(null);location.reload()};
 window.nextOrderNo=async()=>await(await json('/rest/v1/rpc/next_no',{})).json();
 function screen(html){document.getElementById('app').innerHTML=`<div style="max-width:360px;margin:12vh auto">${html}</div>`}
 function form(msg){return new Promise(done=>{
-  screen(`<h1>دفتر کارگاه تابلو</h1><form id="login"><label for="em">ایمیل</label><input id="em" type="email" dir="ltr" autocomplete="username" required><label for="pw">رمز عبور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required><p class="red" id="lerr">${msg||''}</p><button class="p fab" type="submit">ورود</button></form>`);
+  screen(`<h1>Khademi Sign</h1><form id="login"><label for="em">ایمیل</label><input id="em" type="email" dir="ltr" autocomplete="username" required><label for="pw">رمز عبور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required><p class="red" id="lerr">${msg||''}</p><button class="p fab" type="submit">ورود</button></form>`);
   document.getElementById('login').onsubmit=async e=>{e.preventDefault();const err=document.getElementById('lerr');err.textContent='در حال ورود…';
     try{await auth('password',{email:document.getElementById('em').value.trim(),password:document.getElementById('pw').value});done()}
     catch(x){err.textContent=x.status===400?'ایمیل یا رمز اشتباه است.':'اتصال برقرار نشد. اینترنت را بررسی کنید.'}}})}
